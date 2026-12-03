@@ -27,6 +27,13 @@ public class DAOFactory implements ServletContextListener {
             default -> throw new IllegalStateException("dao.impl inconnu : " + impl);
         };
     }
+        public static FiliereDAO getFiliereDAO() {
+        return switch (impl) {
+            case "jdbc" -> new FiliereDAOJdbc();
+            // case "hibernate" -> new FiliereDAOHibernate();   // Part B
+            default -> throw new IllegalStateException("dao.impl inconnu : " + impl);
+        };
+    }
 
     // getFiliereDAO(), getModuleDAO(), getNoteDAO(), getEtudiantDAO(): added as we write them
 }

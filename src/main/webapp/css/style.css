@@ -1,0 +1,23 @@
+body { font-family: system-ui, sans-serif; margin: 0; background: #f5f6f8; color: #222; }
+header { display: flex; justify-content: space-between; align-items: center;
+         padding: 0.8rem 1.5rem; background: #1f3a5f; color: #fff; }
+header a.logo { color: #fff; font-weight: bold; text-decoration: none; font-size: 1.2rem; }
+nav { display: flex; align-items: center; gap: 1rem; }
+nav form { margin: 0; }
+main { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+footer { text-align: center; color: #777; padding: 2rem 0; font-size: 0.85rem; }
+label { display: block; margin: 0.8rem 0; }
+input[type=text], input[type=password] { display: block; width: 100%; max-width: 320px; padding: 0.4rem; }
+button { padding: 0.4rem 1rem; cursor: pointer; }
+.erreur { color: #b00020; background: #fde8ec; padding: 0.5rem 0.8rem; border-radius: 4px; }
+.message { padding: 0.5rem 0.8rem; border-radius: 4px; }
+.message.succes { color: #14532d; background: #dcfce7; }
+.message.erreur { color: #b00020; background: #fde8ec; }
+.erreur-champ { display: block; color: #b00020; font-size: 0.85rem; min-height: 1.1rem; }
+table { border-collapse: collapse; width: 100%; background: #fff; }
+th, td { border: 1px solid #ddd; padding: 0.5rem 0.7rem; text-align: left; }
+th { background: #eef1f5; }
+td.actions { display: flex; gap: 0.8rem; align-items: center; }
+td.actions form { margin: 0; }
+a.bouton { display: inline-block; padding: 0.4rem 1rem; background: #1f3a5f; color: #fff;
+           text-decoration: none; border-radius: 4px; }

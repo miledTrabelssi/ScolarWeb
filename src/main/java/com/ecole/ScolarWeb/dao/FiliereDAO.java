@@ -11,4 +11,5 @@ public interface FiliereDAO {
     boolean delete(int id);
     boolean codeExiste(String code, int idExclu);
     boolean aDesEtudiants(int filiereId);      // RG9
+    boolean aDesModules(int filiereId);
 }
