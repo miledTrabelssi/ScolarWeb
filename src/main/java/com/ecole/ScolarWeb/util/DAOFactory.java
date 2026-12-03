@@ -1,0 +1,32 @@
+package com.ecole.ScolarWeb.util;
+
+import com.ecole.ScolarWeb.dao.*;
+import com.ecole.ScolarWeb.dao.jdbc.*;
+import jakarta.servlet.ServletContextEvent;
+import jakarta.servlet.ServletContextListener;
+import jakarta.servlet.annotation.WebListener;
+
+@WebListener
+public class DAOFactory implements ServletContextListener {
+
+    private static String impl = "jdbc";
+
+    @Override
+    public void contextInitialized(ServletContextEvent sce) {
+        String valeur = sce.getServletContext().getInitParameter("dao.impl");
+        if (valeur != null) {
+            impl = valeur.trim();
+        }
+        System.out.println("[ScolarWeb] Couche DAO utilisée : " + impl);
+    }
+
+    public static UtilisateurDAO getUtilisateurDAO() {
+        return switch (impl) {
+            case "jdbc" -> new UtilisateurDAOJdbc();
+            // case "hibernate" -> new UtilisateurDAOHibernate();   // Part B
+            default -> throw new IllegalStateException("dao.impl inconnu : " + impl);
+        };
+    }
+
+    // getFiliereDAO(), getModuleDAO(), getNoteDAO(), getEtudiantDAO(): added as we write them
+}
