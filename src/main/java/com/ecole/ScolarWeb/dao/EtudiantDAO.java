@@ -13,4 +13,5 @@ public interface EtudiantDAO {
     boolean delete(int id);
     boolean matriculeExiste(String matricule, int idExclu);
     boolean emailExiste(String email, int idExclu);
+    String prochainMatricule();
 }

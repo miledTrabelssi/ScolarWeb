@@ -91,3 +91,6 @@ INSERT INTO note (etudiant_id, module_id, valeur) VALUES
 CREATE USER IF NOT EXISTS 'scolar_app'@'localhost' IDENTIFIED BY 'Scolar#2026';
 GRANT SELECT, INSERT, UPDATE, DELETE ON scolarweb.* TO 'scolar_app'@'localhost';
 FLUSH PRIVILEGES;
+INSERT INTO etudiant (matricule, nom, prenom, email, filiere_id)
+WITH RECURSIVE s(n) AS (SELECT 7 UNION ALL SELECT n + 1 FROM s WHERE n < 20)
+SELECT CONCAT('ETU', LPAD(n, 5, '0')), CONCAT('Test', n), 'Demo', CONCAT('test', n, '@ecole.test'), 1 FROM s;

@@ -6,9 +6,11 @@
 <p>Vous êtes connecté avec le rôle
   <strong><c:out value="${sessionScope.utilisateur.role}"/></strong>.</p>
 
-<%@ include file="/WEB-INF/views/fragments/pied.jspf" %>
-<c:if test="${sessionScope.utilisateur.role == 'ADMIN'}">
-  <ul>
+<ul>
+  <li><a href="<c:url value='/etudiants'/>">Étudiants</a></li>
+  <c:if test="${sessionScope.utilisateur.role == 'ADMIN'}">
     <li><a href="<c:url value='/filieres'/>">Filières</a></li>
-  </ul>
-</c:if>
+  </c:if>
+</ul>
+
+<%@ include file="/WEB-INF/views/fragments/pied.jspf" %>

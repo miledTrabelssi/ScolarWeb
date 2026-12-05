@@ -21,3 +21,8 @@ td.actions { display: flex; gap: 0.8rem; align-items: center; }
 td.actions form { margin: 0; }
 a.bouton { display: inline-block; padding: 0.4rem 1rem; background: #1f3a5f; color: #fff;
            text-decoration: none; border-radius: 4px; }
+form.recherche { display: flex; gap: 0.6rem; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; }
+form.recherche input[type=text] { max-width: 260px; }
+.pagination a, .pagination span { display: inline-block; padding: 0.2rem 0.6rem; }
+.pagination .courant { font-weight: bold; background: #1f3a5f; color: #fff; border-radius: 4px; }
+select { padding: 0.35rem; }
