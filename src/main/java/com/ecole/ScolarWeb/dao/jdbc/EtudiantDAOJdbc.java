@@ -19,10 +19,19 @@ public class EtudiantDAOJdbc implements EtudiantDAO {
       + "FROM etudiant e JOIN filiere f ON e.filiere_id = f.id";
 
     @Override
-    public List<Etudiant> rechercher(String motCle, Integer filiereId, int offset, int limite) {
+    public List<Etudiant> rechercher(String motCle, Integer filiereId, int offset, int limite,
+                                    String tri, String direction) {
         List<Object> params = new ArrayList<>();
+        String colonne = switch (tri) {
+            case "matricule" -> "e.matricule";
+            case "prenom" -> "e.prenom";
+            case "email" -> "e.email";
+            case "filiere" -> "f.code";
+            default -> "e.nom";
+        };
+        String sens = "desc".equalsIgnoreCase(direction) ? "DESC" : "ASC";
         String sql = SELECT + filtre(motCle, filiereId, params)
-                   + " ORDER BY e.nom, e.prenom LIMIT ? OFFSET ?";
+                   + " ORDER BY " + colonne + " " + sens + ", e.nom, e.prenom LIMIT ? OFFSET ?";
         params.add(limite);
         params.add(offset);
         return lister(sql, params);

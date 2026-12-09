@@ -10,6 +10,8 @@ import jakarta.servlet.http.*;
 
 import java.io.IOException;
 import java.util.LinkedHashMap;
+import java.util.Comparator;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -39,7 +41,18 @@ public class FiliereServlet extends HttpServlet {
             request.getRequestDispatcher(FORMULAIRE).forward(request, response);
 
         } else {
-            request.setAttribute("filieres", dao.findAll());
+            String tri = request.getParameter("tri");
+            if (!"libelle".equals(tri)) tri = "code";
+            String direction = "desc".equalsIgnoreCase(request.getParameter("direction")) ? "desc" : "asc";
+            List<Filiere> filieres = dao.findAll();
+            Comparator<Filiere> ordre = "libelle".equals(tri)
+                    ? Comparator.comparing(Filiere::getLibelle, String.CASE_INSENSITIVE_ORDER)
+                    : Comparator.comparing(Filiere::getCode, String.CASE_INSENSITIVE_ORDER);
+            if ("desc".equals(direction)) ordre = ordre.reversed();
+            filieres.sort(ordre);
+            request.setAttribute("filieres", filieres);
+            request.setAttribute("tri", tri);
+            request.setAttribute("direction", direction);
             request.getRequestDispatcher(LISTE).forward(request, response);
         }
     }

@@ -72,18 +72,24 @@ public class EtudiantServlet extends HttpServlet {
         String motCle = texte(request, "q");
         int fid = entier(request.getParameter("filiere"));
         Integer filiereId = fid == 0 ? null : fid;
+        String tri = request.getParameter("tri");
+        if (tri == null || !java.util.Set.of("matricule", "nom", "prenom", "email", "filiere").contains(tri)) tri = "nom";
+        String direction = "desc".equalsIgnoreCase(request.getParameter("direction")) ? "desc" : "asc";
 
         long total = dao.compter(motCle, filiereId);
         int nbPages = (int) Math.max(1, (total + PAR_PAGE - 1) / PAR_PAGE);
         int page = Math.min(Math.max(1, entier(request.getParameter("page"))), nbPages);
 
-        request.setAttribute("etudiants", dao.rechercher(motCle, filiereId, (page - 1) * PAR_PAGE, PAR_PAGE));
+        request.setAttribute("etudiants", dao.rechercher(motCle, filiereId,
+                (page - 1) * PAR_PAGE, PAR_PAGE, tri, direction));
         request.setAttribute("filieres", DAOFactory.getFiliereDAO().findAll());
         request.setAttribute("q", motCle);
         request.setAttribute("filiereId", fid);
         request.setAttribute("page", page);
         request.setAttribute("nbPages", nbPages);
         request.setAttribute("total", total);
+        request.setAttribute("tri", tri);
+        request.setAttribute("direction", direction);
         request.getRequestDispatcher(LISTE).forward(request, response);
     }
 

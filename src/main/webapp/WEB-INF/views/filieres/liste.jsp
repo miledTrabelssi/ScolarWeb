@@ -9,7 +9,11 @@
 </p>
 
 <table>
-  <tr><th>Code</th><th>Libellé</th><th>Actions</th></tr>
+  <tr>
+    <th><a href="<c:url value='/filieres'><c:param name='tri' value='code'/><c:param name='direction' value='${tri == "code" and direction == "asc" ? "desc" : "asc"}'/></c:url>">Code <c:if test="${tri == 'code'}">${direction == 'asc' ? '↑' : '↓'}</c:if></a></th>
+    <th><a href="<c:url value='/filieres'><c:param name='tri' value='libelle'/><c:param name='direction' value='${tri == "libelle" and direction == "asc" ? "desc" : "asc"}'/></c:url>">Libellé <c:if test="${tri == 'libelle'}">${direction == 'asc' ? '↑' : '↓'}</c:if></a></th>
+    <th>Actions</th>
+  </tr>
   <c:forEach items="${filieres}" var="f">
     <tr>
       <td><c:out value="${f.code}"/></td>

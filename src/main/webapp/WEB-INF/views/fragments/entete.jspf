@@ -5,15 +5,20 @@
 <head>
   <meta charset="UTF-8">
   <title>ScolarWeb</title>
-  <link rel="stylesheet" href="<c:url value='/css/style.css'/>">
+  <link rel="stylesheet" href="<c:url value='/css/style.css'/>?v=20261205-5">
 </head>
 <body>
 <header>
   <a class="logo" href="<c:url value='/'/>">ScolarWeb</a>
+  <button type="button" class="back-button" onclick="window.history.back()" aria-label="Retour à la page précédente">← <span>Précédent</span></button>
+  <c:if test="${empty pageAccueil}">
+    <a class="home-button" href="<c:url value='/'/>">⌂ <span>Accueil</span></a>
+  </c:if>
   <c:if test="${not empty sessionScope.utilisateur}">
     <nav>
       <span><c:out value="${sessionScope.utilisateur.nomComplet}"/>
         (<c:out value="${sessionScope.utilisateur.role}"/>)</span>
+      <a href="<c:url value='/mot-de-passe'/>">Mot de passe</a>
       <form method="post" action="<c:url value='/logout'/>">
         <button type="submit">Déconnexion</button>
       </form>

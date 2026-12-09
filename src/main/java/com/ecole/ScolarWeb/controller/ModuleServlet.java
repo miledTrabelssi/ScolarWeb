@@ -12,6 +12,8 @@ import jakarta.servlet.http.*;
 
 import java.io.IOException;
 import java.util.LinkedHashMap;
+import java.util.Comparator;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -44,7 +46,22 @@ public class ModuleServlet extends HttpServlet {
                     mod.getFiliere().getId(), ens, null);
 
         } else {
-            request.setAttribute("modules", dao.findAll());
+            String tri = request.getParameter("tri");
+            if (tri == null || !java.util.Set.of("code", "intitule", "coefficient", "filiere", "enseignant").contains(tri)) tri = "code";
+            String direction = "desc".equalsIgnoreCase(request.getParameter("direction")) ? "desc" : "asc";
+            List<Module> modules = dao.findAll();
+            Comparator<Module> ordre = switch (tri) {
+                case "intitule" -> Comparator.comparing(Module::getIntitule, String.CASE_INSENSITIVE_ORDER);
+                case "coefficient" -> Comparator.comparingInt(Module::getCoefficient);
+                case "filiere" -> Comparator.comparing(m -> m.getFiliere().getCode(), String.CASE_INSENSITIVE_ORDER);
+                case "enseignant" -> Comparator.comparing(m -> m.getEnseignant() == null ? "" : m.getEnseignant().getNomComplet(), String.CASE_INSENSITIVE_ORDER);
+                default -> Comparator.comparing(Module::getCode, String.CASE_INSENSITIVE_ORDER);
+            };
+            if ("desc".equals(direction)) ordre = ordre.reversed();
+            modules.sort(ordre);
+            request.setAttribute("modules", modules);
+            request.setAttribute("tri", tri);
+            request.setAttribute("direction", direction);
             request.getRequestDispatcher(LISTE).forward(request, response);
         }
     }
