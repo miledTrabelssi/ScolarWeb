@@ -6,10 +6,10 @@
 
   <display-name>ScolarWeb</display-name>
 
-  <!-- "hibernate" in Part B -->
+  <!-- Change to "jdbc" to run the Part A persistence layer. -->
   <context-param>
     <param-name>dao.impl</param-name>
-    <param-value>jdbc</param-value>
+    <param-value>hibernate</param-value>
   </context-param>
 
   <session-config>
